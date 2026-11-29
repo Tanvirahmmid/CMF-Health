@@ -727,35 +727,35 @@
         <h2 id="screenshots">Screenshots</h2>
         <div class="shots-grid">
           <div class="shot-card" onclick="openLightbox('1.png')">
-            <img src="1.png" alt="Summary &amp; Vitals" loading="lazy" />
+            <img src="1.png" alt="Summary &amp; Vitals" />
             <div class="shot-cap">Summary &amp; Vitals</div>
           </div>
           <div class="shot-card" onclick="openLightbox('2.png')">
-            <img src="2.png" alt="Active Energy" loading="lazy" />
+            <img src="2.png" alt="Active Energy" />
             <div class="shot-cap">Active Energy</div>
           </div>
           <div class="shot-card" onclick="openLightbox('3.png')">
-            <img src="3.png" alt="Workouts &amp; Trends" loading="lazy" />
+            <img src="3.png" alt="Workouts &amp; Trends" />
             <div class="shot-cap">Workouts &amp; Trends</div>
           </div>
           <div class="shot-card" onclick="openLightbox('4.png')">
-            <img src="4.png" alt="Workout Details &amp; GPS" loading="lazy" />
+            <img src="4.png" alt="Workout Details &amp; GPS" />
             <div class="shot-cap">Workout Details &amp; GPS</div>
           </div>
           <div class="shot-card" onclick="openLightbox('5.png')">
-            <img src="5.png" alt="900+ Watch Faces" loading="lazy" />
+            <img src="5.png" alt="900+ Watch Faces" />
             <div class="shot-cap">900+ Watch Faces</div>
           </div>
           <div class="shot-card" onclick="openLightbox('6.png')">
-            <img src="6.png" alt="Watch Widgets" loading="lazy" />
+            <img src="6.png" alt="Watch Widgets" />
             <div class="shot-cap">Watch Widgets</div>
           </div>
           <div class="shot-card" onclick="openLightbox('7.png')">
-            <img src="7.png" alt="Device Settings" loading="lazy" />
+            <img src="7.png" alt="Device Settings" />
             <div class="shot-cap">Device Settings</div>
           </div>
           <div class="shot-card" onclick="openLightbox('8.png')">
-            <img src="8.png" alt="Firmware &amp; Tools" loading="lazy" />
+            <img src="8.png" alt="Firmware &amp; Tools" />
             <div class="shot-cap">Firmware &amp; Tools</div>
           </div>
         </div>
@@ -888,8 +888,8 @@
       document.body.classList.toggle('dark');
     });
 
-    // Scroll reveal animations
-    const revealTargets = document.querySelectorAll('.shot-card, .feature-item, .side-card, .content-box');
+    // Scroll reveal animations for lower feature/sidebar cards (screenshots load & show immediately)
+    const revealTargets = document.querySelectorAll('.feature-item, .side-card');
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -898,7 +898,7 @@
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.05 });
       revealTargets.forEach((el, i) => {
         el.classList.add('reveal');
         el.style.transitionDelay = `${Math.min((i % 4) * 55, 180)}ms`;
