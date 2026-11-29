@@ -102,8 +102,40 @@
       height: 10px;
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 12px rgba(255, 85, 16, 0.7);
+      box-shadow: 0 0 12px rgba(255, 85, 16, 0.75);
       flex-shrink: 0;
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 85, 16, 0.65); }
+      50% { transform: scale(1.22); box-shadow: 0 0 18px rgba(255, 85, 16, 0.95); }
+    }
+
+    @keyframes floatWatch {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes btnShine {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      35%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .brand-tag {
@@ -166,41 +198,54 @@
     }
 
     .hero-banner {
-      background: var(--card);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(480px 200px at 96% 8%, rgba(255, 85, 16, 0.08), transparent 65%),
+        var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px 26px;
+      border-radius: 22px;
+      padding: 26px 28px;
       box-shadow: var(--shadow);
+      animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .breadcrumb {
       font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .title-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .app-badge-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #1b1e26, #0d0f14);
-      border: 1.5px solid rgba(255, 85, 16, 0.45);
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 25%, #232733, #0b0d12);
+      border: 1.5px solid rgba(255, 85, 16, 0.5);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow:
-        0 10px 24px rgba(255, 85, 16, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        0 12px 26px rgba(255, 85, 16, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       flex-shrink: 0;
+      animation: floatWatch 3.6s ease-in-out infinite;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .app-badge-icon:hover {
+      box-shadow:
+        0 16px 32px rgba(255, 85, 16, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
 
     .title {
@@ -330,11 +375,11 @@
       padding: 4px;
       text-align: center;
       cursor: zoom-in;
-      transition: transform 0.18s ease;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .shot-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px) scale(1.02);
     }
 
     .shot-card img {
@@ -344,6 +389,11 @@
       display: block;
       background: transparent;
       filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.12));
+      transition: filter 0.28s ease;
+    }
+
+    .shot-card:hover img {
+      filter: drop-shadow(0 18px 32px rgba(255, 85, 16, 0.18));
     }
 
     .shot-cap {
@@ -364,8 +414,15 @@
     .feature-item {
       border: 1px solid var(--border);
       background: var(--card-soft);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 15px 17px;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 85, 16, 0.35);
+      box-shadow: 0 10px 24px rgba(255, 85, 16, 0.08);
     }
 
     .feature-item h4 {
@@ -428,24 +485,36 @@
     }
 
     .btn-dl {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 16px;
+      padding: 12px 16px;
       border-radius: 12px;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
       color: #ffffff;
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 8px;
-      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-dl::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: btnShine 4.5s ease-in-out infinite;
     }
 
     .btn-dl:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(99, 102, 241, 0.35);
     }
 
     .btn-outline {
@@ -606,23 +675,33 @@
         <div class="breadcrumb">Apps / CMF-Health</div>
         <div class="title-row">
           <div class="app-badge-icon" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-              <!-- Straps -->
-              <rect x="12.5" y="2" width="11" height="5" rx="2" fill="#2b303c" />
-              <rect x="12.5" y="29" width="11" height="5" rx="2" fill="#2b303c" />
-              <!-- Watch Case + Bezel -->
-              <rect x="6" y="6" width="24" height="24" rx="8.5" fill="#181b22" stroke="#ff5510" stroke-width="1.6" />
-              <!-- Side Crown -->
-              <rect x="30" y="15" width="2.8" height="6" rx="1.2" fill="#ff5510" />
-              <!-- AMOLED Dial -->
-              <circle cx="18" cy="18" r="8.2" fill="#090b10" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
-              <!-- Activity Ring -->
-              <circle cx="18" cy="18" r="6" stroke="rgba(255,85,16,0.22)" stroke-width="2" />
-              <path d="M18 12 A6 6 0 1 1 12.8 21" stroke="#ff5510" stroke-width="2" stroke-linecap="round" />
-              <!-- Heart / Pulse Dot -->
-              <path d="M14.4 18.2 H16.2 L17.3 15.8 L18.8 20.2 L19.8 18.2 H21.6" stroke="#38c976" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Nothing Accent Dot -->
-              <circle cx="18" cy="10.8" r="0.9" fill="#ffffff" opacity="0.85" />
+            <!-- Real Circular CMF Watch Pro 2 Icon -->
+            <svg width="42" height="42" viewBox="0 0 44 44" fill="none">
+              <defs>
+                <linearGradient id="cmfBezel" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4e5566" />
+                  <stop offset="50%" stop-color="#272b35" />
+                  <stop offset="100%" stop-color="#14171d" />
+                </linearGradient>
+              </defs>
+              <!-- Top & Bottom Silicone Straps -->
+              <path d="M16 4.5C16 3.4 16.9 2.5 18 2.5H26C27.1 2.5 28 3.4 28 4.5V10H16V4.5Z" fill="#2a2f3a" />
+              <path d="M16 34H28V39.5C28 40.6 27.1 41.5 26 41.5H18C16.9 41.5 16 40.6 16 39.5V34Z" fill="#2a2f3a" />
+              <!-- Signature Circular Rotating Crown (CMF Watch Pro 2) -->
+              <circle cx="36.2" cy="22" r="2.7" fill="#ff5510" stroke="#181b22" stroke-width="1" />
+              <circle cx="36.2" cy="22" r="1.0" fill="#ffffff" opacity="0.85" />
+              <!-- Circular Brushed Bezel -->
+              <circle cx="22" cy="22" r="14.2" fill="url(#cmfBezel)" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" />
+              <!-- Deep AMOLED Circular Screen -->
+              <circle cx="22" cy="22" r="11.4" fill="#07090d" />
+              <!-- Activity Progress Arc -->
+              <circle cx="22" cy="22" r="9.3" stroke="rgba(255,85,16,0.2)" stroke-width="1.8" />
+              <path d="M22 12.7 A9.3 9.3 0 1 1 13.7 26.2" stroke="#ff5510" stroke-width="2.0" stroke-linecap="round" />
+              <!-- Nothing Dot-Matrix Accent + Live Pulse -->
+              <circle cx="22" cy="15.4" r="0.95" fill="#ffffff" opacity="0.9" />
+              <circle cx="19.8" cy="16.0" r="0.7" fill="#ffffff" opacity="0.45" />
+              <circle cx="24.2" cy="16.0" r="0.7" fill="#ffffff" opacity="0.45" />
+              <path d="M17.2 22.4 H19.5 L20.9 19.3 L22.8 25.1 L24.1 22.4 H26.8" stroke="#38c976" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <h1 class="title">CMF-Health</h1>
@@ -808,6 +887,24 @@
     document.getElementById('themeBtn').addEventListener('click', () => {
       document.body.classList.toggle('dark');
     });
+
+    // Scroll reveal animations
+    const revealTargets = document.querySelectorAll('.shot-card, .feature-item, .side-card, .content-box');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealTargets.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${Math.min((i % 4) * 55, 180)}ms`;
+        obs.observe(el);
+      });
+    }
 
     const tabBtns = document.querySelectorAll('.tab-btn');
     tabBtns.forEach((btn) => {
