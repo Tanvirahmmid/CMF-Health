@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMF-Health — CMF Watch Pro 2 Companion</title>
-  <meta name="description" content="Companion Android app for CMF Watch Pro 2 — live health &amp; fitness tracking, GPS workouts, 900+ FMC watch faces, widgets, and firmware tools." />
+  <meta name="description" content="Companion Android app for CMF Watch Pro 2 — live health &amp; fitness tracking, 3D MapLibre GPS workouts, 900+ FMC watch faces, backup &amp; restore, and firmware tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -55,18 +58,22 @@
       text-decoration: none;
     }
 
-    /* Sticky Glass Navbar */
+    /* Sticky Nothing-Inspired Glass Navbar */
     .navbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
+      background:
+        radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px) 0 0 / 12px 12px,
+        rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
       position: sticky;
       top: 0;
       z-index: 30;
     }
 
     body.dark .navbar {
-      background: rgba(11, 13, 18, 0.85);
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 12px 12px,
+        rgba(11, 13, 18, 0.88);
     }
 
     .nav-inner {
@@ -83,9 +90,11 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.3px;
+      font-family: "DotGothic16", "Courier New", monospace;
+      font-weight: 400;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .brand-dot {
@@ -93,13 +102,18 @@
       height: 10px;
       border-radius: 999px;
       background: var(--accent);
-      box-shadow: 0 0 10px rgba(255, 85, 16, 0.55);
+      box-shadow: 0 0 12px rgba(255, 85, 16, 0.7);
+      flex-shrink: 0;
     }
 
-    .brand-sub {
+    .brand-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
       color: var(--muted);
-      font-weight: 500;
-      font-size: 14px;
     }
 
     .nav-links {
@@ -174,15 +188,18 @@
     }
 
     .app-badge-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ff6b2c, #ff5510);
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1b1e26, #0d0f14);
+      border: 1.5px solid rgba(255, 85, 16, 0.45);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(255, 85, 16, 0.25);
+      box-shadow:
+        0 10px 24px rgba(255, 85, 16, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
     }
 
@@ -567,8 +584,8 @@
     <div class="nav-inner">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>CMF Health</span>
-        <span class="brand-sub">/ App</span>
+        <span>NOTHING ( CMF )</span>
+        <span class="brand-tag">HEALTH</span>
       </div>
       <nav class="nav-links">
         <a href="#overview" class="active">Overview</a>
@@ -589,20 +606,33 @@
         <div class="breadcrumb">Apps / CMF-Health</div>
         <div class="title-row">
           <div class="app-badge-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="7" y="4" width="10" height="16" rx="4" />
-              <path d="M9 2h6M9 22h6" />
-              <circle cx="12" cy="12" r="2.5" />
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <!-- Straps -->
+              <rect x="12.5" y="2" width="11" height="5" rx="2" fill="#2b303c" />
+              <rect x="12.5" y="29" width="11" height="5" rx="2" fill="#2b303c" />
+              <!-- Watch Case + Bezel -->
+              <rect x="6" y="6" width="24" height="24" rx="8.5" fill="#181b22" stroke="#ff5510" stroke-width="1.6" />
+              <!-- Side Crown -->
+              <rect x="30" y="15" width="2.8" height="6" rx="1.2" fill="#ff5510" />
+              <!-- AMOLED Dial -->
+              <circle cx="18" cy="18" r="8.2" fill="#090b10" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+              <!-- Activity Ring -->
+              <circle cx="18" cy="18" r="6" stroke="rgba(255,85,16,0.22)" stroke-width="2" />
+              <path d="M18 12 A6 6 0 1 1 12.8 21" stroke="#ff5510" stroke-width="2" stroke-linecap="round" />
+              <!-- Heart / Pulse Dot -->
+              <path d="M14.4 18.2 H16.2 L17.3 15.8 L18.8 20.2 L19.8 18.2 H21.6" stroke="#38c976" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Nothing Accent Dot -->
+              <circle cx="18" cy="10.8" r="0.9" fill="#ffffff" opacity="0.85" />
             </svg>
           </div>
           <h1 class="title">CMF-Health</h1>
         </div>
         <p class="subtitle">
-          Companion Android app for <strong>CMF Watch Pro 2</strong>: live health &amp; fitness tracking, workout &amp; GPS route maps, 900+ FMC watch faces, watch widgets, notifications, and local AOTA firmware flashing.
+          Companion Android app for <strong>CMF Watch Pro 2</strong>: live health &amp; fitness tracking, 3D MapLibre vector GPS maps, 900+ FMC watch faces, watch widgets, local phone backup &amp; restore, and AOTA firmware tools.
         </p>
         <div class="meta-pills">
           <a class="pill" href="https://github.com/Tanvirahmmid/CMF-Health" target="_blank" rel="noopener">GitHub Repo</a>
-          <span class="pill accent" id="updatedPill">Latest: v1.0.0 (QP.1.0-cmf)</span>
+          <span class="pill accent" id="updatedPill">Latest: QP.2.9(Stable)</span>
           <span class="pill">CMF Watch Pro 2</span>
           <span class="pill">Android APK</span>
         </div>
@@ -655,27 +685,27 @@
         <div class="features-grid">
           <div class="feature-item">
             <h4>Summary &amp; Active Energy</h4>
-            <p>Live steps, distance, active minutes, stand hours, and interactive D / W / M / 6M / Y active energy charts with BMR and food logging.</p>
+            <p>Live steps, distance, active minutes, stand hours, goal-based daily calorie &amp; step targets, and D / W / M / 6M / Y active energy charts with BMR and food logging.</p>
           </div>
           <div class="feature-item">
             <h4>Heart, SpO2, Sleep &amp; BMI</h4>
             <p>24/7 heart rate, resting HR, SpO2, sleep stage breakdown (Deep, Core, REM), stress tracking, and BMI with healthy weight guidance.</p>
           </div>
           <div class="feature-item">
-            <h4>Workouts &amp; GNSS Routes</h4>
-            <p>7-day Duration, Calories, and Distance trends plus per-workout pace, cadence, stride length, heart rate zones, and GPS route map.</p>
+            <h4>3D MapLibre Workouts &amp; GNSS</h4>
+            <p>Free 3D MapLibre vector routes (Clean &amp; 3D City) with full-screen pinch-zoom, compact Performance grid, 12h HR charts, and animated HR Zone &amp; Training Effect bars.</p>
           </div>
           <div class="feature-item">
             <h4>900+ FMC Watch Faces</h4>
             <p>Infinite scroll, Jump-to-Page slider, search &amp; sort filters, Saved bookmarks, 2x/3x grid density, and direct .bin download to phone storage.</p>
           </div>
           <div class="feature-item">
-            <h4>Watch Widgets Editor</h4>
-            <p>Read, customize, reorder, and restore default Quick Card widget screens directly on your CMF Watch Pro 2.</p>
+            <h4>Backup &amp; Restore</h4>
+            <p>Saves to <code>Download/CMF_watch_app_backup</code> (safe across app uninstall) with 11 PM nightly &amp; goal-triggered auto-backup plus non-doubling restore.</p>
           </div>
           <div class="feature-item">
-            <h4>Notifications &amp; Firmware</h4>
-            <p>App notification forwarding, quick replies, alarms, contacts, weather auto-refresh, firmware version readout, and local AOTA flashing.</p>
+            <h4>Widgets, Notifications &amp; AOTA</h4>
+            <p>Quick Card widget editor, app notification forwarding, quick replies, alarms, contacts, weather auto-refresh, and local AOTA firmware flashing.</p>
           </div>
         </div>
 
@@ -694,10 +724,10 @@
         <div id="releasesContainer">
           <div class="release-item">
             <div class="release-top">
-              <span class="release-tag">CMF Watch Pro v1.0.0 (QP.1.0-cmf)</span>
+              <span class="release-tag">CMF Watch Pro QP.2.9(Stable)</span>
               <span class="pill accent">Latest</span>
             </div>
-            <p>Initial public release for CMF Watch Pro 2 with health &amp; workout tracking, 900+ FMC watch faces, watch widgets, and device tools.</p>
+            <p>QP.2.9(Stable) brings 3D MapLibre vector workout maps (Clean &amp; 3D City), compact Performance metrics, 12h charts, animated HR Zone &amp; Training Effect bars, phone storage Backup &amp; Restore (<code>CMF_watch_app_backup</code>), and fluid tab navigation.</p>
             <div class="asset-list">
               <a class="asset-link" href="https://github.com/Tanvirahmmid/CMF-Health/releases/latest" target="_blank" rel="noopener">
                 <span>Open Release Assets on GitHub</span>
@@ -714,7 +744,7 @@
       <div class="side-card">
         <div class="side-head">
           <span>Download</span>
-          <span class="side-ver" id="dlVersion">v1.0.0</span>
+          <span class="side-ver" id="dlVersion">QP.2.9</span>
         </div>
         <div class="dl-name" id="dlFilename">CMF-Health.apk</div>
         <div class="dl-meta" id="dlMeta">Latest Release &bull; Android APK</div>
