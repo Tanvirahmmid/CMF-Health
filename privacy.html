@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CMF-Health (CMF Watch Pro 2 Companion)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #ff5510;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --card: #141821;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.8rem; }
+    h2 { margin-top: 28px; font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 85, 16, 0.12);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">CMF-Health • Privacy Policy</span>
+    <h1>Privacy Policy — CMF Watch Pro</h1>
+    <p><strong>Effective Date:</strong> November 30, 2026 &nbsp;|&nbsp; <a href="./index.html">Back to Watch Face Market &amp; Docs</a></p>
+    <p>
+      CMF Watch Pro (CMF-Health) is an open-source companion app for the CMF Watch Pro 2.
+      <strong>The app has no backend servers, no user accounts, no analytics, and no ads.</strong>
+    </p>
+
+    <h2>1. Local-Only Data Storage</h2>
+    <p>All health, fitness, nutrition, body profile, GPS workout tracks, alarms, and watch settings are stored exclusively in a local SQLite database on your device. You can back up or clear your data at any time from Settings.</p>
+
+    <h2>2. Permissions Used</h2>
+    <ul>
+      <li><strong>Bluetooth (BLE):</strong> Connects to your CMF Watch Pro 2 for health sync, watch faces, firmware updates, alarms, weather, and music control.</li>
+      <li><strong>Location:</strong> Used for BLE scanning on older Android versions, outdoor workout GPS routes, and local weather.</li>
+      <li><strong>Notification Listener &amp; Installed Apps List:</strong> Lets you choose which phone apps forward alerts to your watch over BLE. Notification content is never uploaded or stored externally.</li>
+      <li><strong>Contacts (Optional):</strong> Used only when you choose contacts to sync to your watch's quick-call list.</li>
+      <li><strong>Foreground Service &amp; Notifications:</strong> Keeps the watch BLE connection stable in the background.</li>
+      <li><strong>Internet:</strong> Used only for weather forecasts, MapLibre map tiles, and downloading watch faces you select.</li>
+    </ul>
+
+    <h2>3. Zero Telemetry</h2>
+    <p>We do not collect, sell, or share personal data with any third party. No analytics or ad SDKs are bundled.</p>
+
+    <h2>4. Contact</h2>
+    <p>Questions or concerns? Open an issue at <a href="https://github.com/Tanvirahmmid/cmf-app/issues">github.com/Tanvirahmmid/cmf-app/issues</a>.</p>
+  </div>
+</body>
+</html>
