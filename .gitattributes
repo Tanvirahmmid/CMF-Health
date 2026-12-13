@@ -1,3 +1,5 @@
-*.html linguist-detectable=false
-*.css linguist-detectable=false
-*.js linguist-detectable=false
+index.html linguist-detectable=false linguist-documentation
+privacy.html linguist-detectable=false linguist-documentation
+*.html linguist-detectable=false linguist-documentation
+*.css linguist-detectable=false linguist-documentation
+*.js linguist-detectable=false linguist-documentation
